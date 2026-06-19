@@ -424,7 +424,10 @@ function switchTab(tab) {
   clearInterval(pollTimer);
   if (tab === 'all') {
     fetchData().then(renderAll);
-    pollTimer = setInterval(() => fetchData().then(renderAll), 5000);
+    // 탭이 화면에 보일 때만 주기적으로 갱신 (불필요한 요청 절약)
+    pollTimer = setInterval(() => {
+      if (!document.hidden) fetchData().then(renderAll);
+    }, 5000);
   }
 }
 

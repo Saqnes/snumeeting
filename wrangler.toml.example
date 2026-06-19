@@ -1,0 +1,22 @@
+# Cloudflare Pages 설정 — wrangler CLI 로 배포할 때만 사용합니다.
+# (대시보드에서 Git 연결로 배포한다면 이 파일은 필요 없습니다.)
+#
+# 사용법:
+#   1) 이 파일을 wrangler.toml 로 복사
+#        cp wrangler.toml.example wrangler.toml
+#   2) KV 네임스페이스 생성 → 출력된 id 복사
+#        npx wrangler kv namespace create MEETING
+#   3) 아래 id = "..." 에 붙여넣기
+#   4) 배포
+#        npx wrangler pages deploy public
+#
+# 로컬 테스트(함수+KV):
+#        npx wrangler pages dev public
+
+name = "snumeeting"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "MEETING"
+id = "여기에_KV_네임스페이스_ID_붙여넣기"
