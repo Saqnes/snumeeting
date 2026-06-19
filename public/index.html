@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>만날 시간 정하기</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>⏰ 만날 시간 정하기</h1>
+        <p class="subtitle">6/23(화) ~ 6/28(일) 중 가능한 시간을 골라주세요</p>
+      </header>
+
+      <!-- 이름 입력 -->
+      <section class="card name-card">
+        <label for="name" class="field-label">내 이름</label>
+        <div class="name-row">
+          <input
+            id="name"
+            type="text"
+            inputmode="text"
+            autocomplete="name"
+            placeholder="이름을 입력하세요"
+            maxlength="40"
+          />
+          <span id="save-status" class="save-status"></span>
+        </div>
+        <div id="load-hint" class="load-hint hidden"></div>
+      </section>
+
+      <!-- 탭 -->
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="me" role="tab">✏️ 내 시간 입력</button>
+        <button class="tab" data-tab="all" role="tab">👥 모두 보기</button>
+      </nav>
+
+      <!-- 내 시간 입력 -->
+      <section class="card tab-panel" id="panel-me">
+        <p class="hint">
+          칸을 <b>드래그</b>하면 한 번에 선택돼요. 다시 드래그하면 해제됩니다.
+          <span class="hint-mobile">화면을 위아래로 움직이려면 왼쪽 <b>시간칸</b>을 미세요.</span>
+        </p>
+        <div class="grid-wrap" id="grid-wrap-me">
+          <div class="grid" id="grid-me"></div>
+        </div>
+        <div class="me-footer">
+          <span id="me-count" class="me-count">선택한 시간: 0칸</span>
+          <button id="clear-btn" class="btn ghost">전체 해제</button>
+        </div>
+      </section>
+
+      <!-- 모두 보기 -->
+      <section class="card tab-panel hidden" id="panel-all">
+        <div class="all-head">
+          <span id="respond-count" class="respond-count">응답 0명</span>
+          <button id="refresh-btn" class="btn ghost small">↻ 새로고침</button>
+        </div>
+
+        <div id="best-times" class="best-times"></div>
+
+        <div class="legend">
+          <span class="legend-label">가능 인원</span>
+          <span class="legend-scale">
+            <i class="lg lg0"></i><i class="lg lg1"></i><i class="lg lg2"></i
+            ><i class="lg lg3"></i><i class="lg lg4"></i>
+          </span>
+          <span class="legend-end">적음 → 많음</span>
+        </div>
+
+        <div class="grid-wrap" id="grid-wrap-all">
+          <div class="grid" id="grid-all"></div>
+        </div>
+
+        <div id="detail-panel" class="detail-panel hidden"></div>
+      </section>
+
+      <footer class="footer">
+        선택하면 자동으로 저장돼요 · 같은 이름으로 다시 들어오면 이어서 수정할 수 있어요
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

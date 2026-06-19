@@ -1,0 +1,14 @@
+{
+  "name": "snumeeting",
+  "version": "1.0.0",
+  "description": "만날 시간을 정하는 웹사이트 (when2meet 스타일). 6/23~6/28 중 가능한 시간을 드래그로 선택하고 이름을 입력하면 모두의 겹치는 시간을 보여줍니다.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
