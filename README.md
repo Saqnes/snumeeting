@@ -30,16 +30,24 @@ npm start
 
 이 사이트는 **여러 명이 같은 주소에 접속**해야 시간이 모입니다. 한 곳에서 서버를 띄우고 그 주소를 공유하세요.
 
-### 방법 A. 무료 호스팅에 올리기 (추천)
-[Render](https://render.com) · [Railway](https://railway.app) · [Fly.io](https://fly.io) 등에 GitHub 저장소를 연결하면 됩니다.
+### 방법 A. Netlify (가장 간단, 무료)
+이 저장소에는 Netlify용 설정이 이미 들어있습니다. 저장은 **Netlify Blobs**(내장 저장소)를 쓰므로 별도 DB나 계정이 필요 없습니다.
+
+1. [netlify.com](https://www.netlify.com) 로그인 → **Add new site → Import an existing project** → 이 GitHub 저장소 선택
+2. 빌드 설정은 자동 인식됩니다 (Publish: `public`, Functions: `netlify/functions`, 빌드 명령 없음)
+3. **Deploy** 누르면 끝. 주소(예: `https://snumeeting.netlify.app`)를 친구들에게 공유
+
+> 동작 방식: 화면(`public/`)은 정적으로 서빙되고, `/api/*` 요청은 서버리스 함수(`netlify/functions/api.mjs`)가 Netlify Blobs에 저장/조회합니다.
+> 로컬에서 함수까지 똑같이 테스트하려면: `npm install -g netlify-cli && netlify dev`
+
+### 방법 B. 그 외 호스팅 (Render / Railway / Fly.io / 직접 서버)
+순수 Node 서버(`server.js`, 파일 저장)를 그대로 띄울 수 있습니다.
 
 - 빌드 명령: 없음
 - 시작 명령: `node server.js`
 - (도커를 쓰면 포함된 `Dockerfile`이 그대로 동작합니다)
 
-호스팅이 알려주는 주소(예: `https://snumeeting.onrender.com`)를 친구들에게 공유하면 끝.
-
-### 방법 B. 내 컴퓨터에서 띄우고 임시 공유
+### 방법 C. 내 컴퓨터에서 띄우고 임시 공유
 ```bash
 node server.js
 npx localtunnel --port 3000   # 또는: ngrok http 3000
@@ -69,13 +77,20 @@ const CONFIG = {
 ## 구조
 
 ```
-server.js          # 의존성 없는 Node 서버 (정적 파일 + JSON API)
-public/index.html  # 화면
-public/style.css   # 스타일 (반응형)
-public/app.js      # 드래그 선택 / 히트맵 / 저장 로직
-data.json          # 저장 데이터 (자동 생성, git 추적 제외)
-Dockerfile         # 배포용 (선택)
+public/index.html        # 화면
+public/style.css         # 스타일 (반응형)
+public/app.js            # 드래그 선택 / 히트맵 / 저장 로직 (프론트는 공통)
+
+server.js                # 로컬·일반 호스팅용 Node 서버 (파일 저장, 의존성 0)
+data.json                # server.js 저장 데이터 (자동 생성, git 제외)
+
+netlify.toml             # Netlify 배포 설정
+netlify/functions/api.mjs# Netlify용 서버리스 API (Netlify Blobs 저장)
+Dockerfile               # 컨테이너 배포용 (선택)
 ```
+
+> 프론트엔드(`public/`)는 어디서든 동일하고, 백엔드만 환경에 맞춰 둘 중 하나가 동작합니다:
+> **Netlify → 함수 + Blobs**, **그 외 → `server.js` + `data.json`**.
 
 ### API
 | 메서드 | 경로 | 설명 |

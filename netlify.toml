@@ -1,0 +1,11 @@
+# Netlify 배포 설정
+# - 정적 파일은 public/ 에서 서빙
+# - /api/* 요청은 서버리스 함수(netlify/functions/api.mjs)가 처리
+# - 데이터 저장은 Netlify Blobs 사용 (별도 설정/계정 불필요)
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# 함수 파일에 `export const config = { path: "/api/*" }` 가 있어
+# 별도의 redirect 규칙은 필요하지 않습니다.
